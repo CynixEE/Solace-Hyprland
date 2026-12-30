@@ -1,0 +1,19 @@
+add_newline = true
+format = "$directory$git_branch$git_status$cmd_duration$line_break$character"
+
+[directory]
+style = "bold {{colors.primary.default.hex}}"
+truncation_length = 3
+
+[git_branch]
+style = "bold {{colors.tertiary.default.hex}}"
+
+[git_status]
+style = "{{colors.secondary.default.hex}}"
+
+[cmd_duration]
+style = "{{colors.outline.default.hex}}"
+
+[character]
+success_symbol = "[❯](bold {{colors.primary.default.hex}})"
+error_symbol = "[❯](bold {{colors.error.default.hex}})"

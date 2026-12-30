@@ -1,0 +1,21 @@
+font=JetBrainsMono Nerd Font Bold 11
+anchor=top-right
+width=340
+height=120
+margin=8
+padding=12
+border-size=2
+border-radius=14
+max-visible=3
+default-timeout=5000
+icons=1
+max-icon-size=48
+icon-path=/usr/share/icons/Papirus-Dark
+
+background-color={{colors.surface.default.hex}}e6
+text-color={{colors.on_surface.default.hex}}
+border-color={{colors.primary.default.hex}}
+
+[urgency=critical]
+border-color={{colors.error.default.hex}}
+default-timeout=0

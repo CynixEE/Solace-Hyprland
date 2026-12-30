@@ -1,0 +1,7 @@
+* {
+  bg:    #191113;
+  fg:    #efdee1;
+  muted: #a18b90;
+  blue:  #ffb1c7;
+  mauve: #ffb1c7;
+}

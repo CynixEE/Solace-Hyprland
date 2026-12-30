@@ -1,0 +1,19 @@
+add_newline = true
+format = "$directory$git_branch$git_status$cmd_duration$line_break$character"
+
+[directory]
+style = "bold #ffb1c7"
+truncation_length = 3
+
+[git_branch]
+style = "bold #8dd888"
+
+[git_status]
+style = "#f1b7c6"
+
+[cmd_duration]
+style = "#a18b90"
+
+[character]
+success_symbol = "[❯](bold #ffb1c7)"
+error_symbol = "[❯](bold #ffb4ab)"

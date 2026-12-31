@@ -2,7 +2,7 @@
 
 <img src="previews/solace-title.png" alt="Solace ASCII Art" width="500">
 
-**Lightweight · Blazing Fast · High-End Feel**
+**★ Lightweight · Blazing Fast · High-End Feel ★**
 
 <a href="https://hypr.land">
   <img src="https://img.shields.io/badge/Hyprland-89B4FA?style=for-the-badge&labelColor=1E1E2E" alt="Hyprland">

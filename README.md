@@ -5,34 +5,34 @@
 **★ Lightweight · Blazing Fast · High-End Feel ★**
 
 <a href="https://hypr.land">
-  <img src="https://img.shields.io/badge/Hyprland-89B4FA?style=flat-square&logo=hyprland&logoColor=FFFFFF&labelColor=1E1E2E" alt="Hyprland">
+  <img src="assets/badges/hyprland.svg" alt="Hyprland">
 </a>
 <a href="https://archlinux.org/">
-  <img src="https://img.shields.io/badge/Arch_Linux-89DCEB?style=flat-square&logo=arch-linux&logoColor=FFFFFF&labelColor=1E1E2E" alt="Arch Linux">
+  <img src="assets/badges/arch-linux.svg" alt="Arch Linux">
 </a>
 <a href="LICENSE">
-  <img src="https://img.shields.io/badge/License-MIT-FAB387?style=flat-square&logo=opensourceinitiative&logoColor=FAB387&labelColor=1E1E2E" alt="MIT License">
+  <img src="assets/badges/mit-license.svg" alt="MIT License">
 </a>
 
 <br>
 
 <a href="https://github.com/CynixEE/Solace-Hyprland">
-  <img src="https://img.shields.io/badge/Built_for-Low--End_PCs-CBA6F7?style=flat-square&logo=intel&logoColor=CBA6F7&labelColor=1E1E2E" alt="Built for Low-End PCs">
+  <img src="assets/badges/low-end.svg" alt="Built for Low-End PCs">
 </a>
 <a href="https://github.com/CynixEE/Solace-Hyprland">
-  <img src="https://img.shields.io/badge/Tested_on-6_GB_RAM-F5C2E7?style=flat-square&logo=githubactions&logoColor=F5C2E7&labelColor=1E1E2E" alt="Tested on 6 GB RAM">
+  <img src="assets/badges/tested.svg" alt="Tested on 6 GB RAM">
 </a>
 
 <br>
 
 <a href="https://github.com/CynixEE/Solace-Hyprland">
-  <img src="https://img.shields.io/github/repo-size/CynixEE/Solace-Hyprland?style=flat-square&logo=github&color=F9E2AF&labelColor=1E1E2E&label=Repo%20Size" alt="Repo Size">
+  <img src="assets/badges/repo-size.svg" alt="Repo Size">
 </a>
 <a href="https://github.com/CynixEE/Solace-Hyprland/commits/main">
-  <img src="https://img.shields.io/github/last-commit/CynixEE/Solace-Hyprland?style=flat-square&logo=git&color=F38BA8&labelColor=1E1E2E" alt="Last Commit">
+  <img src="assets/badges/last-commit.svg" alt="Last Commit">
 </a>
 <a href="https://github.com/CynixEE/Solace-Hyprland/stargazers">
-  <img src="https://img.shields.io/github/stars/CynixEE/Solace-Hyprland?style=flat-square&logo=starship&logoColor=CBA6F7&color=CBA6F7&labelColor=1E1E2E" alt="Stars">
+  <img src="assets/badges/stars.svg" alt="Stars">
 </a>
 
 <br><br>
@@ -203,8 +203,8 @@ Copyright © 2026 [CynixEE](https://github.com/CynixEE)
 
 <br>
 
-<img src="https://img.shields.io/badge/Made_with-%E2%9D%A4%EF%B8%8F-F38BA8?style=flat-square&labelColor=1E1E2E" alt="Made with love">
-<img src="https://img.shields.io/badge/Powered_by-Hyprland-89B4FA?style=flat-square&logo=hyprland&logoColor=89B4FA&labelColor=1E1E2E" alt="Powered by Hyprland">
+<img src="assets/badges/made-with-love.svg" alt="Made with love">
+<img src="assets/badges/powered-by.svg" alt="Powered by Hyprland">
 
 <br><br>
 

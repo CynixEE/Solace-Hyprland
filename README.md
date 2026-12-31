@@ -35,7 +35,7 @@
   <img src="assets/badges/stars.svg" alt="Stars">
 </a>
 
-<br><br>
+
 
 <img src="previews/banner.png" alt="Solace — Lightweight, Blazing Fast, High-End Feel" width="100%">
 

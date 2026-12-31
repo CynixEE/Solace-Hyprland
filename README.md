@@ -5,22 +5,22 @@
 **★ Lightweight · Blazing Fast · High-End Feel ★**
 
 <a href="https://hypr.land">
-  <img src="https://img.shields.io/badge/Hyprland-89B4FA?style=for-the-badge&logo=hyprland&logoColor=1E1E2E&labelColor=1E1E2E" alt="Hyprland">
+  <img src="https://img.shields.io/badge/Hyprland-89B4FA?style=for-the-badge&logo=hyprland&logoColor=FFFFFF&labelColor=1E1E2E" alt="Hyprland">
 </a>
 <a href="https://archlinux.org/">
-  <img src="https://img.shields.io/badge/Arch_Linux-89DCEB?style=for-the-badge&logo=arch-linux&logoColor=1E1E2E&labelColor=1E1E2E" alt="Arch Linux">
+  <img src="https://img.shields.io/badge/Arch_Linux-89DCEB?style=for-the-badge&logo=arch-linux&logoColor=FFFFFF&labelColor=1E1E2E" alt="Arch Linux">
 </a>
 <a href="LICENSE">
-  <img src="https://img.shields.io/badge/License-MIT-FAB387?style=for-the-badge&logo=opensourceinitiative&logoColor=1E1E2E&labelColor=1E1E2E" alt="MIT License">
+  <img src="https://img.shields.io/badge/License-MIT-FAB387?style=for-the-badge&logo=opensourceinitiative&logoColor=FAB387&labelColor=1E1E2E" alt="MIT License">
 </a>
 
 <br>
 
 <a href="https://github.com/CynixEE/Solace-Hyprland">
-  <img src="https://img.shields.io/badge/Built_for-Low--End_PCs-CBA6F7?style=for-the-badge&logo=intel&logoColor=1E1E2E&labelColor=1E1E2E" alt="Built for Low-End PCs">
+  <img src="https://img.shields.io/badge/Built_for-Low--End_PCs-CBA6F7?style=for-the-badge&logo=intel&logoColor=CBA6F7&labelColor=1E1E2E" alt="Built for Low-End PCs">
 </a>
 <a href="https://github.com/CynixEE/Solace-Hyprland">
-  <img src="https://img.shields.io/badge/Tested_on-6_GB_RAM-F5C2E7?style=for-the-badge&logo=githubactions&logoColor=1E1E2E&labelColor=1E1E2E" alt="Tested on 6 GB RAM">
+  <img src="https://img.shields.io/badge/Tested_on-6_GB_RAM-F5C2E7?style=for-the-badge&logo=githubactions&logoColor=F5C2E7&labelColor=1E1E2E" alt="Tested on 6 GB RAM">
 </a>
 
 <br>
@@ -204,7 +204,7 @@ Copyright © 2026 [CynixEE](https://github.com/CynixEE)
 <br>
 
 <img src="https://img.shields.io/badge/Made_with-%E2%9D%A4%EF%B8%8F-F38BA8?style=for-the-badge&labelColor=1E1E2E" alt="Made with love">
-<img src="https://img.shields.io/badge/Powered_by-Hyprland-89B4FA?style=for-the-badge&logo=hyprland&logoColor=1E1E2E&labelColor=1E1E2E" alt="Powered by Hyprland">
+<img src="https://img.shields.io/badge/Powered_by-Hyprland-89B4FA?style=for-the-badge&logo=hyprland&logoColor=89B4FA&labelColor=1E1E2E" alt="Powered by Hyprland">
 
 <br><br>
 

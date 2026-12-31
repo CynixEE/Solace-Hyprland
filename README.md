@@ -1,12 +1,6 @@
 <div align="center">
 
-<pre>
-.▄▄ ·       ▄▄▌   ▄▄▄·  ▄▄· ▄▄▄ .
-▐█ ▀. ▪     ██•  ▐█ ▀█ ▐█ ▌▪▀▄.▀·
-▄▀▀▀█▄ ▄█▀▄ ██▪  ▄█▀▀█ ██ ▄▄▐▀▀▪▄
-▐█▄▪▐█▐█▌.▐▌▐█▌▐▌▐█ ▪▐▌▐███▌▐█▄▄▌
- ▀▀▀▀  ▀█▄▀▪.▀▀▀  ▀  ▀ ·▀▀▀  ▀▀▀
-</pre>
+<img src="previews/solace-title.png" alt="Solace ASCII Art" width="500">
 
 **Lightweight · Blazing Fast · High-End Feel**
 

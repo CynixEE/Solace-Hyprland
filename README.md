@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="previews/solace-title.png" alt="Solace ASCII Art" width="500">
+<img src="previews/solace-title.png" alt="Solace ASCII Art" width="600">
 
 **★ Lightweight · Blazing Fast · High-End Feel ★**
 

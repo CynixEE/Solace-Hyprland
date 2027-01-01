@@ -1,0 +1,38 @@
+add_newline = true
+format = "$os$directory$git_branch$git_status$python$nodejs$cmd_duration$line_break$character"
+right_format = "$time"
+
+[os]
+disabled = false
+format = "[\uE0B6](fg:#ffb1c7)[$symbol](bg:#ffb1c7 fg:#5f0f32)[\uE0B4](fg:#ffb1c7) "
+[os.symbols]
+Arch = "\uF303 "
+
+[directory]
+format = "[\uE0B6](fg:#af5071)[\uF07C $path](bold bg:#af5071 fg:#ffffff)[\uE0B4](fg:#af5071) "
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[\uE0B6](fg:#643a47)[\uE0A0 $branch](bg:#643a47 fg:#ffd6df)[\uE0B4](fg:#643a47) "
+
+[git_status]
+format = "([$all_status$ahead_behind](bold #8dd888) )"
+
+[python]
+format = "[\uE73C $version](bold #8dd888) "
+
+[nodejs]
+format = "[\uE718 $version](bold #8dd888) "
+
+[cmd_duration]
+format = "[\uF252 $duration](italic #a18b90) "
+
+[time]
+disabled = false
+time_format = "%I:%M %p"
+format = "[\uF017 $time](#a18b90)"
+
+[character]
+success_symbol = "[╰─](fg:#a18b90)[❯](bold fg:#ffb1c7)"
+error_symbol = "[╰─](fg:#a18b90)[❯](bold fg:#ffb4ab)"

@@ -1,0 +1,38 @@
+add_newline = true
+format = "$os$directory$git_branch$git_status$python$nodejs$cmd_duration$line_break$character"
+right_format = "$time"
+
+[os]
+disabled = false
+format = "[\uE0B6](fg:{{colors.primary.default.hex}})[$symbol](bg:{{colors.primary.default.hex}} fg:{{colors.on_primary.default.hex}})[\uE0B4](fg:{{colors.primary.default.hex}}) "
+[os.symbols]
+Arch = "\uF303 "
+
+[directory]
+format = "[\uE0B6](fg:{{colors.primary_container.default.hex}})[\uF07C $path](bold bg:{{colors.primary_container.default.hex}} fg:{{colors.on_primary_container.default.hex}})[\uE0B4](fg:{{colors.primary_container.default.hex}}) "
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+format = "[\uE0B6](fg:{{colors.secondary_container.default.hex}})[\uE0A0 $branch](bg:{{colors.secondary_container.default.hex}} fg:{{colors.on_secondary_container.default.hex}})[\uE0B4](fg:{{colors.secondary_container.default.hex}}) "
+
+[git_status]
+format = "([$all_status$ahead_behind](bold {{colors.tertiary.default.hex}}) )"
+
+[python]
+format = "[\uE73C $version](bold {{colors.tertiary.default.hex}}) "
+
+[nodejs]
+format = "[\uE718 $version](bold {{colors.tertiary.default.hex}}) "
+
+[cmd_duration]
+format = "[\uF252 $duration](italic {{colors.outline.default.hex}}) "
+
+[time]
+disabled = false
+time_format = "%I:%M %p"
+format = "[\uF017 $time]({{colors.outline.default.hex}})"
+
+[character]
+success_symbol = "[╰─](fg:{{colors.outline.default.hex}})[❯](bold fg:{{colors.primary.default.hex}})"
+error_symbol = "[╰─](fg:{{colors.outline.default.hex}})[❯](bold fg:{{colors.error.default.hex}})"

@@ -139,7 +139,7 @@ Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua)
 | `Super + Return` | Open the app launcher |
 | `Super + T` | Open Kitty |
 | `Super + E` | Open Thunar |
-| `Super + B` | Open Brave |
+| `Super + B` | Open Browser [Brave] |
 | `Super + W` | Open the wallpaper picker |
 | `Super + Shift + W` | Pick a random wallpaper |
 | `Super + C` | Open clipboard history |

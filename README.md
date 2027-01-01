@@ -43,7 +43,7 @@
 
 ## About Solace
 
-**Solace** is a minimal Hyprland rice built for low-end hardware. No blur, no shadows, no bloat — just a clean Catppuccin-inspired palette, soft periwinkle-to-peach accents, and a setup that stays responsive on a 15-year-old machine.
+**Solace** is a minimal Hyprland rice built for low-end hardware. No blur, no shadows, no bloat — just a clean Catppuccin-inspired palette, soft periwinkle-to-peach accents that follow your wallpaper, and a setup that stays responsive on a 15-year-old machine.
 
 > [!IMPORTANT]
 > **Built for low-end PCs.** Solace is tuned for older hardware and tested on:
@@ -57,8 +57,9 @@
 
 - **Blur and shadows are disabled** in Hyprland
 - **Fast, simple animation curves** keep the compositor snappy
-- **Game Mode** (`Super + G`) disables animations and hides Waybar; `Super + Shift + G` restores everything
-- **Lightweight stack** — Waybar, Rofi, Kitty, Mako, hyprpaper and hypridle
+- **Game Mode** (`Super + G`) is a one-key toggle: it switches to the performance power profile, turns off animations, gaps and rounding, and stops Waybar, hyprpaper, hypridle and the clipboard watchers. Press it again to bring everything back
+- **Wallpaper-matched colors** — each wallpaper's dominant accent is extracted once, cached, and applied across the desktop
+- **Lightweight stack** — Waybar, Rofi, Kitty, Fish, Neovim, Mako, hyprpaper, hypridle and hyprlock
 - **No extra eye candy** running in the background
 
 ## Showcase
@@ -94,6 +95,16 @@
       <br><sub><b>Power Menu</b> — lock, log out, reboot or shut down</sub>
     </td>
   </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="previews/nvim.png" alt="Solace Neovim editor" style="border-radius: 12px; width: 100%; height: auto;">
+      <br><sub><b>Neovim</b> — transparent editor colored from your wallpaper</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="previews/gamemode-on.png" alt="Solace Game Mode enabled" style="border-radius: 12px; width: 100%; height: auto;">
+      <br><sub><b>Game Mode</b> — no bar, no gaps, no animations; maximum performance</sub>
+    </td>
+  </tr>
 </table>
 
 ## Stack
@@ -101,14 +112,21 @@
 | Component | Role |
 | --- | --- |
 | **Hyprland** | Wayland compositor |
-| **Waybar** | Top bar with workspaces, clock, CPU, RAM, volume and network |
-| **Rofi** | App launcher, wallpaper picker and menus |
-| **Kitty** | Terminal |
-| **Mako** | Desktop notifications |
+| **Waybar** | Top bar with workspaces, clock, CPU, RAM, volume, network and tray |
+| **Rofi** | App launcher, clipboard history, wallpaper picker and power/lock menus |
+| **Kitty** | Terminal with Fish, a translucent background and JetBrainsMono Nerd Font |
+| **Fish + Starship** | Shell and wallpaper-colored prompt |
+| **Fastfetch** | System info greeting in new terminals |
+| **Neovim** | Transparent editor with a wallpaper-matched theme |
+| **btop** | Terminal system monitor |
+| **Mako** | Desktop notifications, including the volume popup |
 | **hyprpaper** | Wallpaper management |
-| **hypridle** | Idle management |
+| **hypridle** | Locks the screen and turns off the display after 60 minutes |
+| **hyprlock** | Lock screen using the wallpaper and Waybar accent color |
+| **grim + slurp** | Full and region screenshots, saved and copied to clipboard |
 | **cliphist + wl-clipboard** | Clipboard history for text and images |
-| **Matugen** | Wallpaper-based color generation |
+| **Matugen** | Regenerates app colors from the wallpaper's dominant accent |
+| **ImageMagick** | Extracts wallpaper colors and builds picker thumbnails |
 | **qt5ct / qt6ct** | Qt application theming |
 | **SDDM + Sugar Candy** | Themed login screen with the Solace banner |
 
@@ -130,12 +148,17 @@ Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua)
 | `Super + Shift + S` | Take a region screenshot |
 | `Super + L` | Lock the screen |
 | `Super + Escape` | Open the power menu |
-| `Super + G` | Toggle Game Mode on |
-| `Super + Shift + G` | Turn Game Mode off |
+| `Super + G` | Toggle Game Mode on/off |
 | `Super + Q` | Close the focused window |
 | `Super + F` | Toggle fullscreen |
 | `Super + V` | Toggle floating |
 | `Super + M` | Exit Hyprland |
+| `Super + Arrow keys` | Focus the window in that direction |
+| `Super + &` … `ç` | Switch to workspace 1–9 (AZERTY number row) |
+| `Super + Shift + &` … `ç` | Move the focused window to workspace 1–9 |
+| `Super + Left drag` | Move a window |
+| `Super + Right drag` | Resize a window |
+| `Volume Up / Down / Mute` | Adjust or mute volume with a popup |
 
 > [!NOTE]
 > The default keyboard layout is **French AZERTY (`fr`)**. Change `kb_layout` in `hyprland.lua` if you use a different layout.
@@ -143,18 +166,21 @@ Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua)
 ## What's inside
 
 ```text
-.config/     Hyprland, Kitty, Rofi, Waybar, Mako, Matugen and Qt configs
+.config/     Hyprland, Kitty, Fish, Starship, Fastfetch, Neovim, btop,
+             Rofi, Waybar, Mako, Matugen and Qt configs
+assets/      Custom SVG badges used in this README
 previews/    Screenshots and the Solace banner
+scripts/     Badge generator
 sddm/        SDDM Sugar Candy theme and Solace login backgrounds
 wallpapers/  21 wallpapers included with the rice
 ```
 
 ## Installation
 
-> [!WARNING]
-> Solace is not a one-command install yet. The core configs, wallpapers and SDDM theme are included, but helper scripts referenced in `hyprland.lua` (`wallmenu.sh`, `random.sh`, `shot.sh`, `lock.sh`, `power.sh`) still need to be added before every keybind works out of the box.
+> [!NOTE]
+> The wallpaper scripts read from `~/Pictures/wallpapers` and screenshots are saved to `~/Pictures/Screenshots`. The default layout is French AZERTY (`fr`), and the UI expects the JetBrainsMono Nerd Font and the Papirus-Dark icon theme.
 
-1. Install Hyprland and the tools from the [Stack](#stack) — on Arch, the usual packages are `hyprland`, `waybar`, `rofi`, `kitty`, `mako`, `hyprpaper`, `hypridle`, `hyprpolkitagent`, `cliphist`, `wl-clipboard`, `qt5ct`, `qt6ct`, `thunar` and `brave`.
+1. Install Hyprland and the tools from the [Stack](#stack) — on Arch, the usual packages are `hyprland`, `waybar`, `rofi`, `kitty`, `fish`, `starship`, `fastfetch`, `neovim`, `btop`, `mako`, `hyprpaper`, `hypridle`, `hyprlock`, `hyprpolkitagent`, `cliphist`, `wl-clipboard`, `grim`, `slurp`, `imagemagick`, `matugen`, `power-profiles-daemon`, `wireplumber`, `qt5ct`, `qt6ct`, `thunar`, `brave`, `ttf-jetbrains-mono-nerd` and `papirus-icon-theme`.
 2. Clone the repository:
 
    ```bash
@@ -168,10 +194,12 @@ wallpapers/  21 wallpapers included with the rice
    cp -r .config/* ~/.config/
    ```
 
-4. Add the helper scripts listed above to `~/.config/hypr/` and make them executable:
+4. Make the helper scripts executable and copy the wallpapers into `~/Pictures/wallpapers`:
 
    ```bash
    chmod +x ~/.config/hypr/*.sh
+   mkdir -p ~/Pictures/wallpapers
+   cp -r wallpapers/* ~/Pictures/wallpapers/
    ```
 
 5. Optionally install the login theme:
@@ -186,6 +214,8 @@ wallpapers/  21 wallpapers included with the rice
    ```bash
    hyprctl reload
    ```
+
+7. Pick a wallpaper with `Super + W` to generate the wallpaper-matched colors for the first time.
 
 ## Credits & Inspiration
 

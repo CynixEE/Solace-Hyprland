@@ -111,10 +111,14 @@ TTY=0
 IS_CONSOLE=0
 INSTALL_SDDM=0
 INSTALL_BRAVE=0
+AUR_HELPER="yay"
 SDDM_BG="Backgrounds/cynix-aurora-1920x1080.png"
 SDDM_RES="1080p"
 SDDM_W=1920
 SDDM_H=1080
+KEYBOARD_LAYOUT=""
+KEYBOARD_SDDM=0
+KEYBOARD_HYPR=0
 FAILED_TITLE=""
 DIED=0
 INTRO_ACTIVE=0
@@ -126,7 +130,7 @@ PIN_HEADER=0
 SCROLL_ACTIVE=0
 PIN_PAUSED=0
 PROGRESS_BAR_ROW=0
-TASKS_TOTAL=12
+TASKS_TOTAL=13
 TASKS_DONE=0
 PROGRESS_LABEL="Starting"
 PROGRESS_LINE=""
@@ -993,6 +997,30 @@ ask_sddm_resolution() {
   esac
 }
 
+ask_aur_helper() {
+  local ans=""
+  AUR_HELPER="yay"
+  if (( ASSUME_YES || ! TTY )); then
+    return 0
+  fi
+  printf '\e[%d;1H\e[2K' "$TERM_ROWS"
+  if (( USE_GUM )); then
+    ans=$(gum choose --header "Choose an AUR helper" "yay" "paru" 2>/dev/null) || ans="yay"
+    case "$ans" in
+      paru|PARU) AUR_HELPER="paru" ;;
+      *)         AUR_HELPER="yay" ;;
+    esac
+  else
+    printf '  %s%s%s AUR helper: %s[1]%s yay  %s[2]%s paru %s[1]%s ' \
+      "$C_ACC" "$BULLET" "$R" "$C_BOLD" "$R" "$C_BOLD" "$R" "$C_DIM" "$R"
+    read -r ans || true
+    case "$ans" in
+      2|paru|PARU) AUR_HELPER="paru" ;;
+      *)           AUR_HELPER="yay" ;;
+    esac
+  fi
+}
+
 ask_brave() {
   local ans=""
   INSTALL_BRAVE=0
@@ -1002,11 +1030,11 @@ ask_brave() {
   printf '\e[%d;1H\e[2K' "$TERM_ROWS"
   if (( USE_GUM )); then
     if gum confirm --default=false --affirmative "Yes, Install Brave" --negative "No, Skip Brave" \
-      "Install the Brave browser (brave-bin from the AUR)?"; then
+      "Install the Brave browser and brave-debloater (brave-bin from the AUR)?"; then
       INSTALL_BRAVE=1
     fi
   else
-    printf '  %s%s%s Install the Brave browser (brave-bin from the AUR)? %s[y/N]%s ' \
+    printf '  %s%s%s Install Brave + brave-debloater (brave-bin from the AUR)? %s[y/N]%s ' \
       "$C_ACC" "$BULLET" "$R" "$C_DIM" "$R"
     read -r ans || true
     case "$ans" in
@@ -1019,6 +1047,7 @@ ask_brave() {
 choose_extras() {
   INSTALL_SDDM=0
   INSTALL_BRAVE=0
+  AUR_HELPER="yay"
   local ask_sddm=0 ask_brave=0
   if (( SKIP_PACKAGES )); then
     log "extras: skipped because --skip-packages"
@@ -1035,16 +1064,14 @@ choose_extras() {
   if (( ! DRY_RUN )); then
     ask_brave=1
   fi
-  if (( ! ask_sddm && ! ask_brave )); then
-    return 0
-  fi
 
   section "02" "Optional extras"
   if (( ask_sddm )); then
     say "  $BULLET SDDM Sugar Candy login theme + /etc/sddm.conf (enables SDDM)"
   fi
+  say "  $BULLET AUR helper: choose yay or paru (installed after SDDM)"
   if (( ask_brave )); then
-    say "  $BULLET Brave browser (optional, installed from the AUR as brave-bin)"
+    say "  $BULLET Brave browser + brave-debloater (optional, installed through your AUR helper)"
   else
     say "  $BULLET Brave browser: the install prompt runs only in a real install (not dry-run)."
   fi
@@ -1052,6 +1079,7 @@ choose_extras() {
 
   if (( ASSUME_YES )); then
     if (( ask_sddm )); then INSTALL_SDDM=1; fi
+    AUR_HELPER="yay"
     return 0
   fi
   if (( ! TTY )); then
@@ -1082,11 +1110,12 @@ choose_extras() {
       fi
     fi
   fi
+  ask_aur_helper
   if (( ask_brave )); then
     ask_brave
   fi
   restore_pinned
-  log "sddm selected: $INSTALL_SDDM resolution: $SDDM_RES brave selected: $INSTALL_BRAVE"
+  log "sddm selected: $INSTALL_SDDM resolution: $SDDM_RES aur helper: $AUR_HELPER brave selected: $INSTALL_BRAVE"
 }
 
 # ---------------------------------------------------------------------------
@@ -1096,7 +1125,7 @@ install_packages() {
   if (( SKIP_PACKAGES )); then
     section "03" "Packages"
     say "  ${C_DIM}Skipped (--skip-packages).${R}"
-    progress_advance "Packages skipped" 6
+    progress_advance "Packages skipped" 7
     return 0
   fi
   section "03" "Packages"
@@ -1116,6 +1145,7 @@ install_packages() {
     cliphist wl-clipboard grim slurp matugen imagemagick
   progress_advance "Desktop tools ready"
   run_step_soft "Installing fonts and icon theme" sudo pacman -S --needed --noconfirm \
+    noto-fonts noto-fonts-emoji noto-fonts-cjk ttf-liberation ttf-dejavu \
     ttf-jetbrains-mono-nerd papirus-icon-theme capitaine-cursors
   progress_advance "Fonts & icons ready"
   if (( INSTALL_SDDM )); then
@@ -1129,16 +1159,23 @@ install_packages() {
   else
     progress_advance "SDDM skipped"
   fi
-  if (( INSTALL_BRAVE )) && (( ! DRY_RUN )); then
-    run_step_soft "Installing Brave from the AUR (brave-bin)" \
+  local helper_pkg="${AUR_HELPER}-bin"
+  run_step_soft "Installing the $AUR_HELPER AUR helper ($helper_pkg)" \
+    bash -c 'set -e
+      helper=$1
+      pkg=$2
+      if command -v "$helper" >/dev/null 2>&1; then exit 0; fi
+      sudo pacman -S --needed --noconfirm base-devel git
+      tmp=$(mktemp -d)
+      trap '\''rm -rf "$tmp"'\'' EXIT
+      git clone --depth=1 "https://aur.archlinux.org/${pkg}.git" "$tmp/$pkg"
+      cd "$tmp/$pkg"
+      makepkg -si --noconfirm' _ "$AUR_HELPER" "$helper_pkg"
+  progress_advance "$AUR_HELPER ready"
+  if (( INSTALL_BRAVE )); then
+    run_step_soft "Installing Brave and brave-debloater via $AUR_HELPER" \
       bash -c 'set -e
-        if command -v brave >/dev/null 2>&1; then exit 0; fi
-        sudo pacman -S --needed --noconfirm base-devel git
-        tmp=$(mktemp -d)
-        trap '\''rm -rf "$tmp"'\'' EXIT
-        git clone --depth=1 https://aur.archlinux.org/brave-bin.git "$tmp/brave-bin"
-        cd "$tmp/brave-bin"
-        makepkg -si --noconfirm'
+        "$1" -S --needed --noconfirm brave-bin brave-debloater' _ "$AUR_HELPER"
     progress_advance "Brave ready"
   else
     progress_advance "Brave skipped"
@@ -1265,6 +1302,16 @@ deploy() {
   run_step "Making Hyprland helper scripts executable" \
     bash -c 'chmod +x "$1"/.config/hypr/*.sh' _ "$HOME" \
     || die "Failed to chmod helper scripts (see $LOG_FILE)."
+  run_step "Setting the default wallpaper (Fuji-Dark.png)" \
+    bash -c 'set -e
+      wall="$1/Pictures/wallpapers/Fuji-Dark.png"
+      if [[ ! -f $wall ]]; then
+        wall=$(find "$1/Pictures/wallpapers" -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) | sort | head -n 1)
+      fi
+      [[ -n $wall && -f $wall ]]
+      printf "splash = false\nwallpaper {\n    monitor =\n    path = %s\n    fit_mode = cover\n}\n" "$wall" > "$1/.config/hypr/hyprpaper.conf"
+      "$1/.config/hypr/colors.sh" "$wall" >/dev/null 2>&1 || true' _ "$HOME" \
+    || warn "Could not set the default wallpaper; pick one with Super+W after first boot."
   run_step "Creating ~/Pictures/Screenshots" mkdir -p "$HOME/Pictures/Screenshots" \
     || die "Failed to create ~/Pictures/Screenshots (see $LOG_FILE)."
   progress_advance "Wallpapers & helpers ready"
@@ -1350,6 +1397,86 @@ services() {
 }
 
 # ---------------------------------------------------------------------------
+# final keyboard-layout question
+# ---------------------------------------------------------------------------
+ask_keyboard_layout() {
+  KEYBOARD_LAYOUT=""
+  KEYBOARD_SDDM=0
+  KEYBOARD_HYPR=0
+  if (( ASSUME_YES || ! TTY || DRY_RUN )); then
+    return 0
+  fi
+
+  say ""
+  if (( USE_GUM )); then
+    if gum confirm --default=false --affirmative "Yes" --negative "No" \
+      "Configure the keyboard layout for SDDM?"; then
+      KEYBOARD_SDDM=1
+    fi
+    if gum confirm --default=false --affirmative "Yes" --negative "No" \
+      "Configure the keyboard layout for Hyprland?"; then
+      KEYBOARD_HYPR=1
+    fi
+  else
+    local ans=""
+    printf '  %s%s%s Configure the keyboard layout for SDDM? %s[y/N]%s ' \
+      "$C_ACC" "$BULLET" "$R" "$C_DIM" "$R"
+    read -r ans || true
+    case "$ans" in y*|Y*) KEYBOARD_SDDM=1 ;; esac
+    printf '  %s%s%s Configure the keyboard layout for Hyprland? %s[y/N]%s ' \
+      "$C_ACC" "$BULLET" "$R" "$C_DIM" "$R"
+    read -r ans || true
+    case "$ans" in y*|Y*) KEYBOARD_HYPR=1 ;; esac
+  fi
+
+  if (( ! KEYBOARD_SDDM && ! KEYBOARD_HYPR )); then
+    return 0
+  fi
+
+  local def=""
+  if command -v localectl >/dev/null 2>&1; then
+    def=$(localectl status 2>/dev/null | awk -F: '/X11 Layout/ {gsub(/^[ \t]+|[ \t]+$/, "", $2); print $2; exit}')
+  fi
+  [[ -n $def ]] || def="us"
+
+  local layout=""
+  printf '  %s%s%s Keyboard layout code (e.g. us, fr, de, us,ara) %s[%s]%s: ' \
+    "$C_ACC" "$BULLET" "$R" "$C_DIM" "$def" "$R"
+  read -r layout || layout=""
+  [[ -n $layout ]] || layout=$def
+  if [[ ! $layout =~ ^[A-Za-z0-9]+([,_-][A-Za-z0-9]+)*$ ]]; then
+    warn "Invalid keyboard layout '$layout'; leaving the keyboard layout unchanged."
+    return 0
+  fi
+  KEYBOARD_LAYOUT=$layout
+
+  if (( KEYBOARD_SDDM )); then
+    if command -v localectl >/dev/null 2>&1; then
+      if sudo localectl set-x11-keymap "$layout"; then
+        ok "SDDM keyboard layout set to $layout"
+      else
+        warn "Could not set the SDDM keyboard layout to $layout"
+      fi
+    else
+      warn "localectl not found; could not set the SDDM keyboard layout"
+    fi
+  fi
+  if (( KEYBOARD_HYPR )); then
+    local file="$HOME/.config/hypr/hyprland.lua"
+    if [[ -f $file ]]; then
+      if sed -i -E "s|^([[:space:]]*kb_layout[[:space:]]*=[[:space:]]*\")[^\"]*(\")|\1${layout}\2|" "$file"; then
+        ok "Hyprland keyboard layout set to $layout"
+      else
+        warn "Could not update the Hyprland keyboard layout in $file"
+      fi
+    else
+      warn "Hyprland config not found at $file; layout not changed"
+    fi
+  fi
+  log "keyboard layout: $layout (sddm=$KEYBOARD_SDDM hyprland=$KEYBOARD_HYPR)"
+}
+
+# ---------------------------------------------------------------------------
 # summary
 # ---------------------------------------------------------------------------
 kv() { # $1 = label, $2 = value
@@ -1367,6 +1494,7 @@ finish() {
       printf '%s\n' "$PROGRESS_LINE"
     fi
   fi
+  ask_keyboard_layout
   section "" "Finished"
   if (( DRY_RUN )); then
     printf '  %s%s%s %sDry run complete.%s Nothing on the system was changed.\n' \
@@ -1384,6 +1512,13 @@ finish() {
   if (( INSTALL_SDDM )); then
     kv "SDDM" "Sugar Candy login theme enabled ($SDDM_RES wallpaper)"
   fi
+  kv "Wallpaper" "Fuji-Dark.png (default; Super+W to change)"
+  if [[ -n $KEYBOARD_LAYOUT ]]; then
+    local targets=""
+    (( KEYBOARD_SDDM )) && targets+="SDDM"
+    (( KEYBOARD_HYPR )) && targets+="${targets:+, }Hyprland"
+    kv "Keyboard" "$KEYBOARD_LAYOUT ($targets)"
+  fi
   if [[ -n $BACKUP_ARCHIVE && -f $BACKUP_ARCHIVE ]]; then
     kv "Backup" "$BACKUP_ARCHIVE"
     kv "Restore" "tar -xzf '$BACKUP_ARCHIVE' -C \"\$HOME\""
@@ -1393,9 +1528,13 @@ finish() {
   fi
   say ""
   say "  ${C_LIGHT}${C_BOLD}Next steps${R}"
-  say "    ${C_ACC}${BULLET}${R} Press ${C_BOLD}Super+W${R} to pick a wallpaper; wallpaper colors are generated for the first time then."
+  say "    ${C_ACC}${BULLET}${R} Press ${C_BOLD}Super+W${R} to change the wallpaper; colors are pre-generated for the default Fuji-Dark.png."
   say "    ${C_ACC}${BULLET}${R} ${C_BOLD}Super+Return${R} opens Rofi, ${C_BOLD}Super+T${R} opens Kitty, ${C_BOLD}Super+E${R} opens Thunar."
-  say "    ${C_ACC}${BULLET}${R} Keybinds live in ~/.config/hypr/hyprland.lua (default layout: AZERTY / fr)."
+  if [[ -n $KEYBOARD_LAYOUT ]]; then
+    say "    ${C_ACC}${BULLET}${R} Keyboard layout is ${C_BOLD}$KEYBOARD_LAYOUT${R}; keybinds live in ~/.config/hypr/hyprland.lua."
+  else
+    say "    ${C_ACC}${BULLET}${R} Keybinds live in ~/.config/hypr/hyprland.lua (default layout: AZERTY / fr)."
+  fi
   if (( INSTALL_BRAVE )); then
     say "    ${C_ACC}${BULLET}${R} ${C_BOLD}Super+B${R} opens Brave."
   else

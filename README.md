@@ -43,7 +43,7 @@
 
 <a name="about-solace"></a>
 <div align="center">
-  <img src="assets/headings/about-solace.svg" alt="About Solace">
+  <img src="assets/headings/about-solace.svg?v=2" alt="About Solace">
 </div>
 
 **Solace** is a minimal Hyprland rice built for low-end hardware. No blur, no shadows, no bloat — just a clean Catppuccin-inspired palette, soft periwinkle-to-peach accents that follow your wallpaper, and a setup that stays responsive on a 15-year-old machine.
@@ -60,7 +60,7 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 
 <a name="why-it-stays-light"></a>
 <div align="center">
-  <img src="assets/headings/why-it-stays-light.svg" alt="Why It Stays Light">
+  <img src="assets/headings/why-it-stays-light.svg?v=2" alt="Why It Stays Light">
 </div>
 
 - **Blur and shadows are disabled** in Hyprland
@@ -72,7 +72,7 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 
 <a name="showcase"></a>
 <div align="center">
-  <img src="assets/headings/showcase.svg" alt="Showcase">
+  <img src="assets/headings/showcase.svg?v=2" alt="Showcase">
 </div>
 
 <table>
@@ -120,7 +120,7 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 
 <a name="stack"></a>
 <div align="center">
-  <img src="assets/headings/stack.svg" alt="Stack">
+  <img src="assets/headings/stack.svg?v=2" alt="Stack">
 </div>
 
 | Component | Role |
@@ -146,7 +146,7 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 
 <a name="keybinds"></a>
 <div align="center">
-  <img src="assets/headings/keybinds.svg" alt="Keybinds">
+  <img src="assets/headings/keybinds.svg?v=2" alt="Keybinds">
 </div>
 
 Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua).
@@ -182,7 +182,7 @@ Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua)
 
 <a name="whats-inside"></a>
 <div align="center">
-  <img src="assets/headings/whats-inside.svg" alt="What's Inside">
+  <img src="assets/headings/whats-inside.svg?v=2" alt="What's Inside">
 </div>
 
 ```text
@@ -199,14 +199,14 @@ uninstall.sh  Safe uninstaller with backups and restore
 
 <a name="installation"></a>
 <div align="center">
-  <img src="assets/headings/installation.svg" alt="Installation">
+  <img src="assets/headings/installation.svg?v=2" alt="Installation">
 </div>
 
 > [!NOTE]
 > Solace targets Arch Linux. The installer handles packages, configs, wallpapers, fonts and optional SDDM/Brave setup. Use the manual steps if you only want to copy the configs yourself.
 
 <details open>
-<summary><img src="assets/headings/install-script.svg" alt="Install script" height="28"></summary>
+<summary><img src="assets/headings/install-script.svg?v=2" alt="Install script" height="28"></summary>
 
 Run from the repository root as your normal user:
 
@@ -223,7 +223,7 @@ Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--skip-packages`, `--skip-sdd
 </details>
 
 <details>
-<summary><img src="assets/headings/manual-installation.svg" alt="Manual installation" height="28"></summary>
+<summary><img src="assets/headings/manual-installation.svg?v=2" alt="Manual installation" height="28"></summary>
 
 1. Install Hyprland and the tools from the [Stack](#stack) — on Arch, the usual packages are `hyprland`, `waybar`, `rofi`, `kitty`, `fish`, `starship`, `fastfetch`, `neovim`, `btop`, `mako`, `hyprpaper`, `hypridle`, `hyprlock`, `hyprpolkitagent`, `cliphist`, `wl-clipboard`, `grim`, `slurp`, `imagemagick`, `matugen`, `power-profiles-daemon`, `wireplumber`, `qt5ct`, `qt6ct`, `thunar`, `brave`, `ttf-jetbrains-mono-nerd` and `papirus-icon-theme`.
 2. Clone the repository and copy the configs:
@@ -254,7 +254,7 @@ Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--skip-packages`, `--skip-sdd
 </details>
 
 <details>
-<summary><img src="assets/headings/uninstall.svg" alt="Uninstall" height="28"></summary>
+<summary><img src="assets/headings/uninstall.svg?v=2" alt="Uninstall" height="28"></summary>
 
 Run the uninstaller from the repository root:
 
@@ -270,7 +270,7 @@ Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--purge`, `--keep-sddm`, `--k
 
 <a name="credits"></a>
 <div align="center">
-  <img src="assets/headings/credits.svg" alt="Credits &amp; Inspiration">
+  <img src="assets/headings/credits.svg?v=2" alt="Credits &amp; Inspiration">
 </div>
 
 - Created by [CynixEE](https://github.com/CynixEE)
@@ -281,7 +281,7 @@ Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--purge`, `--keep-sddm`, `--k
 
 <a name="license"></a>
 <div align="center">
-  <img src="assets/headings/license.svg" alt="License">
+  <img src="assets/headings/license.svg?v=2" alt="License">
 </div>
 
 This project is licensed under the [MIT License](LICENSE).

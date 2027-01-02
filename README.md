@@ -45,6 +45,8 @@
 
 **Solace** is a minimal Hyprland rice built for low-end hardware. No blur, no shadows, no bloat — just a clean Catppuccin-inspired palette, soft periwinkle-to-peach accents that follow your wallpaper, and a setup that stays responsive on a 15-year-old machine.
 
+Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https://claude.ai) and [OpenCode](https://opencode.ai).
+
 > [!IMPORTANT]
 > **Built for low-end PCs.** Solace is tuned for older hardware and tested on:
 >
@@ -166,59 +168,80 @@ Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua)
 ## What's inside
 
 ```text
-.config/     Hyprland, Kitty, Fish, Starship, Fastfetch, Neovim, btop,
-             Rofi, Waybar, Mako, Matugen and Qt configs
-assets/      Custom SVG badges used in this README
-previews/    Screenshots and the Solace banner
-scripts/     Badge generator
-sddm/        SDDM Sugar Candy theme and Solace login backgrounds
-wallpapers/  21 wallpapers included with the rice
+.config/      Hyprland, Kitty, Fish, Starship, Fastfetch, Neovim, btop,
+              Rofi, Waybar, Mako, Matugen and Qt configs
+assets/       Custom SVG badges used in this README
+previews/     Screenshots and the Solace banner
+scripts/      Badge generator
+sddm/         SDDM Sugar Candy theme and Solace login backgrounds
+wallpapers/   21 wallpapers included with the rice
+install.sh    Guided installer for Arch Linux
+uninstall.sh  Safe uninstaller with backups and restore
 ```
 
 ## Installation
 
 > [!NOTE]
-> The wallpaper scripts read from `~/Pictures/wallpapers` and screenshots are saved to `~/Pictures/Screenshots`. The default layout is French AZERTY (`fr`), and the UI expects the JetBrainsMono Nerd Font and the Papirus-Dark icon theme.
+> Solace targets Arch Linux. The installer handles packages, configs, wallpapers, fonts and optional SDDM/Brave setup. Use the manual steps if you only want to copy the configs yourself.
+
+### Install script
+
+Run from the repository root as your normal user:
+
+```bash
+git clone https://github.com/CynixEE/Solace-Hyprland.git
+cd Solace-Hyprland
+./install.sh
+```
+
+The guided installer backs up existing configs to `~/.local/state/solace/backups`, asks about keyboard layout, SDDM and Brave, installs the packages, deploys the configs and wallpapers, and offers a reboot.
+
+Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--skip-packages`, `--skip-sddm`, `--no-intro`, `--fast` and `--no-color`. See `./install.sh --help` for everything.
+
+### Manual installation
 
 1. Install Hyprland and the tools from the [Stack](#stack) — on Arch, the usual packages are `hyprland`, `waybar`, `rofi`, `kitty`, `fish`, `starship`, `fastfetch`, `neovim`, `btop`, `mako`, `hyprpaper`, `hypridle`, `hyprlock`, `hyprpolkitagent`, `cliphist`, `wl-clipboard`, `grim`, `slurp`, `imagemagick`, `matugen`, `power-profiles-daemon`, `wireplumber`, `qt5ct`, `qt6ct`, `thunar`, `brave`, `ttf-jetbrains-mono-nerd` and `papirus-icon-theme`.
-2. Clone the repository:
+2. Clone the repository and copy the configs:
 
    ```bash
    git clone https://github.com/CynixEE/Solace-Hyprland.git
    cd Solace-Hyprland
-   ```
-
-3. Back up your current configs, then copy Solace's configs into place:
-
-   ```bash
    cp -r .config/* ~/.config/
-   ```
-
-4. Make the helper scripts executable and copy the wallpapers into `~/Pictures/wallpapers`:
-
-   ```bash
    chmod +x ~/.config/hypr/*.sh
    mkdir -p ~/Pictures/wallpapers
    cp -r wallpapers/* ~/Pictures/wallpapers/
    ```
-
-5. Optionally install the login theme:
+3. Optionally install the login theme:
 
    ```bash
    sudo cp -r sddm/sugar-candy /usr/share/sddm/themes/
    sudo cp sddm/sddm.conf /etc/sddm.conf
    ```
-
-6. Reload Hyprland (or reboot):
+4. Reload Hyprland (or reboot), then pick a wallpaper with `Super + W` to generate the wallpaper-matched colors for the first time:
 
    ```bash
    hyprctl reload
    ```
 
-7. Pick a wallpaper with `Super + W` to generate the wallpaper-matched colors for the first time.
+> [!NOTE]
+> The wallpaper scripts read from `~/Pictures/wallpapers` and screenshots are saved to `~/Pictures/Screenshots`. The default layout is French AZERTY (`fr`); change `kb_layout` in `hyprland.lua` if needed. The UI expects the JetBrainsMono Nerd Font and Papirus-Dark icon theme.
+
+### Uninstall
+
+Run the uninstaller from the repository root:
+
+```bash
+./uninstall.sh
+```
+
+It backs up your current Solace config targets first, then removes the Solace configs, wallpapers copied from the repo and the SDDM theme/config, and can restore the pre-install backup saved by `install.sh`. Packages are kept unless you pass `--purge`.
+
+Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--purge`, `--keep-sddm`, `--keep-wallpapers` and `--no-restore`. See `./uninstall.sh --help` for everything.
 
 ## Credits & Inspiration
 
+- Created by [CynixEE](https://github.com/CynixEE)
+- Built with help from [Claude](https://claude.ai) and [OpenCode](https://opencode.ai)
 - README layout inspired by [HyprLuna](https://github.com/sam0uly/HyprLuna) by [@sam0uly](https://github.com/sam0uly)
 - Sugar Candy SDDM theme by [Marian Arlt](https://github.com/marianarlt)
 - Built on [Hyprland](https://hypr.land) and the open-source tools listed in the stack

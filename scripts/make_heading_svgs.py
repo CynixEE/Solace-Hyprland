@@ -11,7 +11,7 @@ from __future__ import annotations
 from html import escape
 from pathlib import Path
 
-OUT_DIR = Path(__file__).resolve().parent.parent / "assets" / "headings"
+OUT_DIR = Path(__file__).resolve().parent.parent / "assets" / "titles"
 
 PALETTE = ("#89B4FA", "#CBA6F7", "#F5C2E7", "#FAB387")
 INK = "#1E1E2E"

@@ -60,7 +60,8 @@ def heading_svg(label: str, size: str) -> str:
     rx = cfg["rx"]
     font = cfg["font"]
     tracking = cfg["tracking"]
-    baseline = round(height * 0.64 + font * 0.35, 1)
+    # Center the uppercase cap height (about 0.72em) inside the pill.
+    baseline = round((height + font * 0.72) / 2, 1)
     dur = 8.0
     n = len(PALETTE)
 

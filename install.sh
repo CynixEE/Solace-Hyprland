@@ -6,17 +6,17 @@
 #  fresh Arch Linux base install, Omarchy-style:
 #
 #    1. preflight checks (Arch x86_64, normal user, network, sudo, disk)
-#    2. Linux console font -> ter-128b immediately on launch (before any
-#       prompt; installs terminus-font if needed; session-only)
-#    3. the embedded SOLACE intro plays first (same animation as intro.sh, no
+#    2. system update + gum + terminus-font FIRST (real install; dry-run only
+#       prints the command), so the console and TUI can render the intro
+#    3. Linux console font -> ter-128b immediately (session-only)
+#    4. the embedded SOLACE intro plays (same animation as intro.sh, no
 #       separate file)
-#    4. the message screen: Rebel-font "Solace" logo + the plan box, then
-#       "press Enter" — nothing on the system has been installed yet
-#    5. the install itself: a pinned dashboard header with a live progress bar
-#       (step count + %) above the numbered sections; system update + gum,
-#       optional SDDM Sugar Candy theme + wallpaper resolution, optional Brave
-#       browser (real install only, from the AUR), packages, backup + deploy,
-#       services, summary, optional reboot
+#    5. the message screen: Rebel-font "Solace" logo + the plan box, then
+#       "press Enter" — base tools are installed, configs are still untouched
+#    6. the install itself: a pinned dashboard header with a live progress bar
+#       (step count + %) above the numbered sections; optional SDDM Sugar Candy
+#       theme + wallpaper resolution, optional Brave browser (real install only,
+#       from the AUR), packages, backup + deploy, services, summary, reboot
 #
 #  Run it from the root of the Solace-Hyprland repo (next to .config/, and
 #  wallpapers/) as your normal user, from a TTY on a fresh Arch base install:
@@ -113,6 +113,8 @@ INSTALL_SDDM=0
 INSTALL_BRAVE=0
 SDDM_BG="Backgrounds/cynix-aurora-1920x1080.png"
 SDDM_RES="1080p"
+SDDM_W=1920
+SDDM_H=1080
 FAILED_TITLE=""
 DIED=0
 INTRO_ACTIVE=0
@@ -555,13 +557,13 @@ restore_pinned() {
 }
 
 # ---------------------------------------------------------------------------
-# plan box + Enter gate (after the intro; nothing has been installed yet)
+# plan box + Enter gate (after the intro; base tools are installed, configs untouched)
 # ---------------------------------------------------------------------------
 PLAN_LINES=(
-  "Update the system and install Hyprland + the Solace stack"
+  "Install Hyprland + the Solace stack and XDG user folders"
   "Set this console's font to ter-128b (this session only)"
   "Back up ~/.config, then install the Solace configs"
-  "Copy wallpapers to ~/Pictures/wallpapers, enable helpers"
+  "Copy wallpapers, fix the dark GTK theme and helper scripts"
   "Optionally install the SDDM Sugar Candy login theme"
   "Enable NetworkManager and power-profiles-daemon"
 )
@@ -855,6 +857,11 @@ apply_console_font() {
       say ""
       return 0
     fi
+    if (( SKIP_PACKAGES )); then
+      warn "terminus-font is not installed (--skip-packages); keeping the current console font"
+      say ""
+      return 0
+    fi
     if ! run_step "Installing terminus-font for the console" \
       sudo pacman -S --needed --noconfirm terminus-font; then
       warn "Could not install terminus-font; keeping the current console font"
@@ -924,12 +931,26 @@ run_intro_step() {
 }
 
 # ---------------------------------------------------------------------------
-# system update + gum (first thing that actually changes the system)
+# system update + gum + terminus-font (runs FIRST, before font/intro/UI)
 # ---------------------------------------------------------------------------
 ensure_base_tools() {
+  if (( SKIP_PACKAGES )); then
+    say "  ${C_DIM}Skipped the system update + gum/terminus-font (--skip-packages).${R}"
+    if command -v gum >/dev/null 2>&1 && (( TTY )) && [[ $COLOR_MODE != none ]]; then
+      HAVE_GUM=1
+      USE_GUM=1
+    fi
+    log "base tools skipped (--skip-packages); gum available: $HAVE_GUM, using gum UI: $USE_GUM"
+    return 0
+  fi
+  if (( ! DRY_RUN )); then
+    say "  ${C_DIM}First: update the system and install gum + terminus-font (this can take a few minutes).${R}"
+    say ""
+  fi
   run_step "Updating system and installing gum + terminus-font" \
     sudo pacman -Syu --noconfirm --needed gum terminus-font \
     || die "System update failed (see $LOG_FILE)."
+  hash -r 2>/dev/null || true
   if (( ! DRY_RUN )) && command -v gum >/dev/null 2>&1; then
     HAVE_GUM=1
   fi
@@ -937,7 +958,6 @@ ensure_base_tools() {
     USE_GUM=1
   fi
   log "gum available: $HAVE_GUM, using gum UI: $USE_GUM"
-  progress_advance "System updated"
 }
 
 # ---------------------------------------------------------------------------
@@ -947,6 +967,8 @@ ask_sddm_resolution() {
   local ans=""
   SDDM_BG="Backgrounds/cynix-aurora-1920x1080.png"
   SDDM_RES="1080p"
+  SDDM_W=1920
+  SDDM_H=1080
   if (( ASSUME_YES || ! TTY )); then
     return 0
   fi
@@ -956,8 +978,18 @@ ask_sddm_resolution() {
     "$C_ACC" "$BULLET" "$R" "$C_BOLD" "$R" "$C_BOLD" "$R" "$C_DIM" "$R"
   read -r ans || true
   case "$ans" in
-    2|1440|1440p|*x1440) SDDM_RES="1440p"; SDDM_BG="Backgrounds/cynix-aurora-2560x1440.png" ;;
-    *)                   SDDM_RES="1080p"; SDDM_BG="Backgrounds/cynix-aurora-1920x1080.png" ;;
+    2|1440|1440p|*x1440)
+      SDDM_RES="1440p"
+      SDDM_BG="Backgrounds/cynix-aurora-2560x1440.png"
+      SDDM_W=2560
+      SDDM_H=1440
+      ;;
+    *)
+      SDDM_RES="1080p"
+      SDDM_BG="Backgrounds/cynix-aurora-1920x1080.png"
+      SDDM_W=1920
+      SDDM_H=1080
+      ;;
   esac
 }
 
@@ -1075,15 +1107,24 @@ install_packages() {
   run_step_soft "Installing terminal, shell and editors" sudo pacman -S --needed --noconfirm \
     kitty fish starship fastfetch neovim btop
   progress_advance "Terminal & editors ready"
-  run_step_soft "Installing desktop tools" sudo pacman -S --needed --noconfirm \
-    thunar networkmanager power-profiles-daemon wireplumber pavucontrol qt5ct qt6ct \
+  run_step_soft "Installing desktop tools (Thunar, XDG folders, GTK theme)" \
+    sudo pacman -S --needed --noconfirm \
+    thunar thunar-volman tumbler gvfs gvfs-mtp gvfs-gphoto2 ffmpegthumbnailer \
+    libgsf poppler-glib xdg-utils xdg-user-dirs xdg-user-dirs-gtk \
+    xdg-desktop-portal-gtk adw-gtk-theme gsettings-desktop-schemas \
+    networkmanager power-profiles-daemon wireplumber pavucontrol qt5ct qt6ct \
     cliphist wl-clipboard grim slurp matugen imagemagick
   progress_advance "Desktop tools ready"
   run_step_soft "Installing fonts and icon theme" sudo pacman -S --needed --noconfirm \
     ttf-jetbrains-mono-nerd papirus-icon-theme capitaine-cursors
   progress_advance "Fonts & icons ready"
   if (( INSTALL_SDDM )); then
-    run_step_soft "Installing SDDM" sudo pacman -S --needed --noconfirm sddm
+    # Sugar Candy is a Qt5/QML theme: SDDM 0.21 needs the Qt5 greeter bits
+    # (qt5-declarative) and the QML modules it imports (Quick Controls 2,
+    # Graphical Effects, SVG), plus Noto Sans for the theme font.
+    run_step_soft "Installing SDDM and Sugar Candy's Qt5 dependencies" \
+      sudo pacman -S --needed --noconfirm \
+      sddm qt5-declarative qt5-graphicaleffects qt5-quickcontrols2 qt5-svg noto-fonts
     progress_advance "SDDM ready"
   else
     progress_advance "SDDM skipped"
@@ -1107,9 +1148,66 @@ install_packages() {
 # ---------------------------------------------------------------------------
 # backup + deploy
 # ---------------------------------------------------------------------------
+setup_xdg_dirs() {
+  local d
+  if command -v xdg-user-dirs-update >/dev/null 2>&1; then
+    xdg-user-dirs-update --force >/dev/null 2>&1 || xdg-user-dirs-update >/dev/null 2>&1 || true
+  fi
+  # Always create the standard folders too, even when --skip-packages left
+  # xdg-user-dirs unavailable or an older user-dirs.dirs did not list them.
+  for d in Desktop Documents Downloads Music Pictures Public Templates Videos; do
+    mkdir -p "$HOME/$d"
+  done
+  if [[ ! -f $HOME/.config/user-dirs.dirs ]]; then
+    mkdir -p "$HOME/.config"
+    cat >"$HOME/.config/user-dirs.dirs" <<'EOF'
+# This file is written by install.sh (xdg-user-dirs)
+XDG_DESKTOP_DIR="$HOME/Desktop"
+XDG_DOWNLOAD_DIR="$HOME/Downloads"
+XDG_TEMPLATES_DIR="$HOME/Templates"
+XDG_PUBLICSHARE_DIR="$HOME/Public"
+XDG_DOCUMENTS_DIR="$HOME/Documents"
+XDG_MUSIC_DIR="$HOME/Music"
+XDG_PICTURES_DIR="$HOME/Pictures"
+XDG_VIDEOS_DIR="$HOME/Videos"
+EOF
+  fi
+  mkdir -p "$HOME/Pictures/wallpapers" "$HOME/Pictures/Screenshots"
+}
+
+setup_gtk_theme() {
+  local d file
+  for d in gtk-3.0 gtk-4.0; do
+    file="$HOME/.config/$d/settings.ini"
+    if [[ ! -f $file ]]; then
+      mkdir -p "$HOME/.config/$d"
+      cat >"$file" <<'EOF'
+[Settings]
+gtk-theme-name=adw-gtk3-dark
+gtk-icon-theme-name=Papirus-Dark
+gtk-font-name=Adwaita Sans 11
+gtk-cursor-theme-name=capitaine-cursors-light
+gtk-cursor-theme-size=16
+gtk-application-prefer-dark-theme=1
+EOF
+    fi
+  done
+  # Thunar is GTK3: also store the theme in GSettings/dconf so it picks the
+  # dark adw-gtk3 theme, Papirus-Dark icons and the Solace cursor.
+  if command -v gsettings >/dev/null 2>&1; then
+    local gs='gsettings set org.gnome.desktop.interface gtk-theme "adw-gtk3-dark"; gsettings set org.gnome.desktop.interface icon-theme "Papirus-Dark"; gsettings set org.gnome.desktop.interface cursor-theme "capitaine-cursors-light"; gsettings set org.gnome.desktop.interface cursor-size 16; gsettings set org.gnome.desktop.interface color-scheme "prefer-dark"; gsettings set org.gnome.desktop.interface font-name "Adwaita Sans 11"'
+    if [[ -n ${DBUS_SESSION_BUS_ADDRESS:-} ]] || ! command -v dbus-run-session >/dev/null 2>&1; then
+      bash -c "$gs" >/dev/null 2>&1 || true
+    else
+      dbus-run-session -- bash -c "$gs" >/dev/null 2>&1 || true
+    fi
+  fi
+}
+export -f setup_xdg_dirs setup_gtk_theme
+
 deploy() {
   section "04" "Installing Solace"
-  local src="" base="" target=""
+  local src="" base="" target="" f=""
   local -a rels=()
 
   for src in "$REPO_DIR"/.config/*; do
@@ -1157,6 +1255,10 @@ deploy() {
   fi
   progress_advance "Solace configs installed"
 
+  run_step "Creating XDG user folders (Documents, Downloads, ...)" setup_xdg_dirs \
+    || die "Failed to create the XDG user folders (see $LOG_FILE)."
+  run_step "Applying the dark Thunar/GTK theme" setup_gtk_theme \
+    || die "Failed to apply the Thunar/GTK theme (see $LOG_FILE)."
   run_step "Copying wallpapers to ~/Pictures/wallpapers" \
     bash -c 'mkdir -p "$1" && cp -an "$2"/. "$1"/' _ "$HOME/Pictures/wallpapers" "$REPO_DIR/wallpapers" \
     || die "Failed to copy wallpapers (see $LOG_FILE)."
@@ -1168,18 +1270,32 @@ deploy() {
   progress_advance "Wallpapers & helpers ready"
 
   if (( INSTALL_SDDM )); then
-    if [[ -f /etc/sddm.conf ]] && (( ! DRY_RUN )); then
-      mkdir -p "$BACKUP_DIR"
-      sudo cp -a /etc/sddm.conf "$BACKUP_DIR/sddm.conf-$STAMP" \
-        || warn "Could not back up /etc/sddm.conf"
+    if (( ! DRY_RUN )); then
+      for f in /etc/sddm.conf /etc/sddm.conf.d/theme.conf; do
+        if [[ -f $f ]]; then
+          mkdir -p "$BACKUP_DIR"
+          sudo cp -a "$f" "$BACKUP_DIR/$(basename "$f")-$STAMP" \
+            || warn "Could not back up $f"
+        fi
+      done
     fi
     run_step "Installing the Sugar Candy SDDM theme" \
-      sudo bash -c 'rm -rf /usr/share/sddm/themes/sugar-candy && mkdir -p /usr/share/sddm/themes && cp -a "$1" /usr/share/sddm/themes/sugar-candy' \
+      sudo bash -c 'rm -rf /usr/share/sddm/themes/sugar-candy && mkdir -p /usr/share/sddm/themes && cp -a "$1" /usr/share/sddm/themes/sugar-candy && chown -R root:root /usr/share/sddm/themes/sugar-candy && chmod -R a+rX /usr/share/sddm/themes/sugar-candy' \
       _ "$REPO_DIR/sddm/sugar-candy" \
       || die "Failed to install the SDDM theme (see $LOG_FILE)."
-    run_step "Setting SDDM wallpaper ($SDDM_RES)" \
-      sudo sed -i "s|^Background=.*|Background=\"$SDDM_BG\"|" /usr/share/sddm/themes/sugar-candy/theme.conf \
-      || die "Failed to set the SDDM wallpaper (see $LOG_FILE)."
+    # Sugar Candy uses ScreenWidth/ScreenHeight for its root QML item, so they
+    # must match the chosen resolution or the login screen renders at the
+    # repo's 1366x768 default.
+    run_step "Setting SDDM wallpaper and screen size ($SDDM_RES)" \
+      sudo sed -i \
+      -e "s|^Background=.*|Background=\"$SDDM_BG\"|" \
+      -e "s|^ScreenWidth=.*|ScreenWidth=\"$SDDM_W\"|" \
+      -e "s|^ScreenHeight=.*|ScreenHeight=\"$SDDM_H\"|" \
+      /usr/share/sddm/themes/sugar-candy/theme.conf \
+      || die "Failed to set the SDDM wallpaper/screen size (see $LOG_FILE)."
+    run_step "Installing /etc/sddm.conf.d/theme.conf" \
+      sudo install -Dm644 "$REPO_DIR/sddm/sddm.conf" /etc/sddm.conf.d/theme.conf \
+      || die "Failed to install /etc/sddm.conf.d/theme.conf (see $LOG_FILE)."
     run_step "Installing /etc/sddm.conf" \
       sudo install -Dm644 "$REPO_DIR/sddm/sddm.conf" /etc/sddm.conf \
       || die "Failed to install /etc/sddm.conf (see $LOG_FILE)."
@@ -1199,6 +1315,8 @@ enable_service() {
   local -a cmd=(sudo systemctl enable)
   if [[ $mode == now ]]; then
     cmd+=(--now)
+  elif [[ $mode == force ]]; then
+    cmd+=(--force)
   fi
   cmd+=("$unit")
 
@@ -1220,7 +1338,11 @@ enable_service() {
 services() {
   section "05" "Services"
   if (( INSTALL_SDDM )); then
-    enable_service "Enabling SDDM" sddm.service
+    # --force replaces any conflicting display-manager.service symlink.
+    enable_service "Enabling SDDM" sddm.service force
+    run_step "Setting graphical.target as the default boot target (SDDM)" \
+      sudo systemctl set-default graphical.target \
+      || warn "Could not set graphical.target as the default boot target"
   fi
   enable_service "Enabling and starting NetworkManager" NetworkManager.service now
   enable_service "Enabling and starting power-profiles-daemon" power-profiles-daemon.service now
@@ -1258,7 +1380,10 @@ finish() {
   fi
   say ""
   kv "Configs" "~/.config  (Hyprland, Waybar, Rofi, Kitty, Fish, Neovim, ...)"
-  kv "Wallpapers" "~/Pictures/wallpapers"
+  kv "Folders" "~/Documents, ~/Downloads, ~/Pictures/wallpapers"
+  if (( INSTALL_SDDM )); then
+    kv "SDDM" "Sugar Candy login theme enabled ($SDDM_RES wallpaper)"
+  fi
   if [[ -n $BACKUP_ARCHIVE && -f $BACKUP_ARCHIVE ]]; then
     kv "Backup" "$BACKUP_ARCHIVE"
     kv "Restore" "tar -xzf '$BACKUP_ARCHIVE' -C \"\$HOME\""
@@ -2356,15 +2481,24 @@ main() {
 
   if (( TTY )); then clear_screen; fi
 
-  # 1. Switch the console font to ter-128b right away, before any text is drawn.
-  apply_console_font
+  # 1. Update the system and install gum + terminus-font FIRST: the intro,
+  #    ter-128b console font and gum UI must not run against a bare Arch base.
+  section "01" "System"
+  ensure_base_tools
 
-  # 2. The embedded intro plays first.
+  # 2. Switch the console font to ter-128b now that terminus-font is present.
+  #    Changing the console font can change the console rows/columns, so refresh
+  #    the geometry before drawing the intro, message screen and dashboard.
+  apply_console_font
+  if (( TTY )); then setup_ui; fi
+
+  # 3. The embedded intro plays.
   if (( RUN_INTRO )); then
     run_intro_step
   fi
+  if (( TTY )); then setup_ui; fi
 
-  # 3. Message screen: Rebel "Solace" logo + the plan box + the Enter gate.
+  # 4. Message screen: Rebel "Solace" logo + the plan box + the Enter gate.
   #    (With --yes on a colored TTY the gate is skipped, so don't flash it.)
   if (( ! ASSUME_YES )) || (( ! TTY )) || [[ $COLOR_MODE == none ]] || (( ${#PREFLIGHT_WARNINGS[@]} > 0 )); then
     if (( TTY )); then clear_screen; fi
@@ -2382,8 +2516,10 @@ main() {
     wait_for_enter
   fi
 
-  # 4. Install dashboard: header + live progress bar above the sections.
+  # 5. Install dashboard: header + live progress bar above the sections.
   progress_init
+  TASKS_DONE=1
+  PROGRESS_LABEL="System updated"
   if (( TTY )) && [[ $COLOR_MODE != none ]]; then
     clear_screen
     if (( TERM_ROWS >= 22 && TERM_COLS >= 60 )); then
@@ -2399,8 +2535,6 @@ main() {
     progress_redraw
   fi
 
-  section "01" "System"
-  ensure_base_tools
   choose_extras
   install_packages
   deploy

@@ -41,7 +41,10 @@
 
 </div>
 
-## About Solace
+<a name="about-solace"></a>
+<div align="center">
+  <img src="assets/headings/about-solace.svg" alt="About Solace">
+</div>
 
 **Solace** is a minimal Hyprland rice built for low-end hardware. No blur, no shadows, no bloat — just a clean Catppuccin-inspired palette, soft periwinkle-to-peach accents that follow your wallpaper, and a setup that stays responsive on a 15-year-old machine.
 
@@ -55,7 +58,10 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 > - **VRAM:** 128 MB
 > - **Age:** 15 years old
 
-### Why it stays light
+<a name="why-it-stays-light"></a>
+<div align="center">
+  <img src="assets/headings/why-it-stays-light.svg" alt="Why It Stays Light">
+</div>
 
 - **Blur and shadows are disabled** in Hyprland
 - **Fast, simple animation curves** keep the compositor snappy
@@ -64,7 +70,10 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 - **Lightweight stack** — Waybar, Rofi, Kitty, Fish, Neovim, Mako, hyprpaper, hypridle and hyprlock
 - **No extra eye candy** running in the background
 
-## Showcase
+<a name="showcase"></a>
+<div align="center">
+  <img src="assets/headings/showcase.svg" alt="Showcase">
+</div>
 
 <table>
   <tr>
@@ -109,7 +118,10 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
   </tr>
 </table>
 
-## Stack
+<a name="stack"></a>
+<div align="center">
+  <img src="assets/headings/stack.svg" alt="Stack">
+</div>
 
 | Component | Role |
 | --- | --- |
@@ -132,7 +144,10 @@ Created by [CynixEE](https://github.com/CynixEE), with help from [Claude](https:
 | **qt5ct / qt6ct** | Qt application theming |
 | **SDDM + Sugar Candy** | Themed login screen with the Solace banner |
 
-## Keybinds
+<a name="keybinds"></a>
+<div align="center">
+  <img src="assets/headings/keybinds.svg" alt="Keybinds">
+</div>
 
 Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua).
 
@@ -165,26 +180,33 @@ Keybinds are defined in [`.config/hypr/hyprland.lua`](.config/hypr/hyprland.lua)
 > [!NOTE]
 > The default keyboard layout is **French AZERTY (`fr`)**. Change `kb_layout` in `hyprland.lua` if you use a different layout.
 
-## What's inside
+<a name="whats-inside"></a>
+<div align="center">
+  <img src="assets/headings/whats-inside.svg" alt="What's Inside">
+</div>
 
 ```text
 .config/      Hyprland, Kitty, Fish, Starship, Fastfetch, Neovim, btop,
               Rofi, Waybar, Mako, Matugen and Qt configs
-assets/       Custom SVG badges used in this README
+assets/       Custom SVG badges and animated section headings
 previews/     Screenshots and the Solace banner
-scripts/      Badge generator
+scripts/      Badge and heading generators
 sddm/         SDDM Sugar Candy theme and Solace login backgrounds
 wallpapers/   21 wallpapers included with the rice
 install.sh    Guided installer for Arch Linux
 uninstall.sh  Safe uninstaller with backups and restore
 ```
 
-## Installation
+<a name="installation"></a>
+<div align="center">
+  <img src="assets/headings/installation.svg" alt="Installation">
+</div>
 
 > [!NOTE]
 > Solace targets Arch Linux. The installer handles packages, configs, wallpapers, fonts and optional SDDM/Brave setup. Use the manual steps if you only want to copy the configs yourself.
 
-### Install script
+<details open>
+<summary><img src="assets/headings/install-script.svg" alt="Install script" height="28"></summary>
 
 Run from the repository root as your normal user:
 
@@ -198,7 +220,10 @@ The guided installer backs up existing configs to `~/.local/state/solace/backups
 
 Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--skip-packages`, `--skip-sddm`, `--no-intro`, `--fast` and `--no-color`. See `./install.sh --help` for everything.
 
-### Manual installation
+</details>
+
+<details>
+<summary><img src="assets/headings/manual-installation.svg" alt="Manual installation" height="28"></summary>
 
 1. Install Hyprland and the tools from the [Stack](#stack) — on Arch, the usual packages are `hyprland`, `waybar`, `rofi`, `kitty`, `fish`, `starship`, `fastfetch`, `neovim`, `btop`, `mako`, `hyprpaper`, `hypridle`, `hyprlock`, `hyprpolkitagent`, `cliphist`, `wl-clipboard`, `grim`, `slurp`, `imagemagick`, `matugen`, `power-profiles-daemon`, `wireplumber`, `qt5ct`, `qt6ct`, `thunar`, `brave`, `ttf-jetbrains-mono-nerd` and `papirus-icon-theme`.
 2. Clone the repository and copy the configs:
@@ -226,7 +251,10 @@ Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--skip-packages`, `--skip-sdd
 > [!NOTE]
 > The wallpaper scripts read from `~/Pictures/wallpapers` and screenshots are saved to `~/Pictures/Screenshots`. The default layout is French AZERTY (`fr`); change `kb_layout` in `hyprland.lua` if needed. The UI expects the JetBrainsMono Nerd Font and Papirus-Dark icon theme.
 
-### Uninstall
+</details>
+
+<details>
+<summary><img src="assets/headings/uninstall.svg" alt="Uninstall" height="28"></summary>
 
 Run the uninstaller from the repository root:
 
@@ -238,7 +266,12 @@ It backs up your current Solace config targets first, then removes the Solace co
 
 Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--purge`, `--keep-sddm`, `--keep-wallpapers` and `--no-restore`. See `./uninstall.sh --help` for everything.
 
-## Credits & Inspiration
+</details>
+
+<a name="credits"></a>
+<div align="center">
+  <img src="assets/headings/credits.svg" alt="Credits &amp; Inspiration">
+</div>
 
 - Created by [CynixEE](https://github.com/CynixEE)
 - Built with help from [Claude](https://claude.ai) and [OpenCode](https://opencode.ai)
@@ -246,7 +279,10 @@ Useful flags: `--dry-run` (`-n`), `--yes` (`-y`), `--purge`, `--keep-sddm`, `--k
 - Sugar Candy SDDM theme by [Marian Arlt](https://github.com/marianarlt)
 - Built on [Hyprland](https://hypr.land) and the open-source tools listed in the stack
 
-## License
+<a name="license"></a>
+<div align="center">
+  <img src="assets/headings/license.svg" alt="License">
+</div>
 
 This project is licensed under the [MIT License](LICENSE).
 
